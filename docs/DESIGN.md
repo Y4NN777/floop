@@ -69,6 +69,37 @@ version the intake contract and test both payloads before changing validation.
   receive scoped updates only. On stream interruption, fetch missed changes
   from the last cursor. Clear private caches on logout and partition by account.
 
+## Exploration: support, engineering and verification
+
+This scenario extends the [product hypothesis](PROBLEM.md) beyond the pilot
+requirements. It is a design to test, not a commitment to an integration.
+
+1. Support keeps each customer ticket in Frappe. A maintainer links reports
+   within one project to a suspected issue. A mistaken link can be removed
+   without merging conversations or changing the original reports.
+2. An assistant may suggest related reports, cite the evidence for a match,
+   flag missing version information and draft a reproduction checklist.
+   Treat report text as untrusted data. Limit suggestions to authorized
+   material, omit internal notes and require human review before linking,
+   messaging, publishing or changing a ticket.
+3. Engineering records which release reached which users. A merged change
+   alone is insufficient. If rollout or contact permission is unknown,
+   wait rather than sending a misleading prompt.
+4. Support chooses one channel per reporter. Ask whether the problem still
+   occurs on the affected screen. A reply applies to that report and release
+   only. Silence and “haven’t tried” remain unknown. A persistent failure
+   returns to the maintainer with the new observation and original context.
+
+Track ticket status, deployment and reporter confirmation independently.
+Never close a ticket automatically from a release event. If synchronization
+fails, show the pending handoff and reconcile by report, release and channel
+before retrying. A ticket reference alone must never expose another report.
+
+Test first with fictional data: three tickets, one release, one confirmed
+fix, one persistent failure and one silent reporter. Repeat the release
+event. Expect three distinct outcomes, no duplicate prompts and no shared
+private correspondence. Validate Frappe capabilities separately.
+
 ## 7. Deployment
 
 The widget executes on a third-party origin; the hosted form and dashboard

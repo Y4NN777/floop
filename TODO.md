@@ -3,7 +3,15 @@
 Read [progress](PROGRESS.md) and the [specification](docs/SPEC.md) before
 starting. This is a proposal, not authorization to deploy or delete data.
 
-## Next: establish the baseline
+## Next: test the product hypothesis
+
+Use the [field experiment](docs/RESEARCH.md#field-experiment) to learn how
+teams verify fixes today. Compare a manual follow-up through their current
+help desk with the [proposed workflow](docs/DESIGN.md#exploration-support-engineering-and-verification).
+Keep the connector, agent actions and native app as options until a repeated
+need emerges. Record counterexamples as well as positive observations.
+
+## Establish the technical baseline
 
 **First design decision:** should a suggestion require a reason, or should
 every category accept one message like the reference? Prototype both with
