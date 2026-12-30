@@ -20,6 +20,45 @@ Observations below are not runtime evidence or requirements.
   and the form contract. Compare the current hosted flow under the same
   conditions; a framework change alone establishes no performance benefit.
 
+## Product comparison
+
+Public product materials reviewed 2026-12-30. These describe advertised
+capabilities. We have not tested the products or established exclusivity.
+
+| Source | What it documents | Implication for Floop |
+| --- | --- | --- |
+| [Frappe Helpdesk](https://github.com/frappe/helpdesk#key-features) | Agent and customer portals, SLAs, assignment rules, knowledge base and saved replies. | Keep service operations in the help desk. Check the actual deployment and permissions before proposing an API contract. |
+| [Sentry Feedback](https://docs.sentry.io/product/feedback/) | In-app reports can include screenshots and associated replay. | Test whether the developer gets enough context to act, beyond a screenshot. |
+| [Userback widget](https://userback.io/feature/feedback-widget/) and [MCP](https://userback.io/feature/mcp-integration/) | Visual reporting and access to feedback from AI assistants. | A widget and an AI connector alone give teams little reason to switch. |
+| [Canny Changelog](https://canny.io/features/product-changelog) | Subscribers can receive updates when a team publishes a change. | Measure whether asking about the actual outcome reveals unresolved cases beyond release announcements. |
+
+The open question is whether a team can cheaply verify outcomes across
+private reports, versions and its existing tools. Compare against its best
+existing setup, including templates or a simple help desk automation.
+
+## Field experiment
+
+1. **Recruit.** Invite five maintainers through existing client relationships
+   and Frappe implementer communities. Ask each to show the last repeated
+   bug from initial contact to release, using redacted examples. Record how
+   they knew who was affected, who retried and what remained unresolved.
+2. **Check the need.** If fewer than two teams can show a missed follow-up
+   or expensive manual reconciliation, revisit the audience before building.
+   Ask teams with working automations to demonstrate them.
+3. **Run a manual pilot.** With two willing teams, use their normal ticket
+   tools. Link related reports to a release manually. Have support invite
+   eligible reporters to retry via their existing private channel. Compare
+   with a similar recent release. Record staff minutes per report, eligible
+   reporters, replies, confirmed fixes, persistent issues and unknowns.
+4. **Decide.** Continue if both teams voluntarily repeat on a second release
+   and can show a missed failure found or less follow-up work. Ask who would
+   pay for continued use. If existing tools perform equally well, narrow the
+   problem or stop the connector. A small pilot informs the next experiment,
+   not a market-size estimate.
+
+These are proposed decision thresholds. No interviews, outreach, connector
+test or pilot results have been recorded.
+
 ## Documentation precedents
 
 [Bridge](https://github.com/Y4NN777/7orchbridge) separates domain views from
