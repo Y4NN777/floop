@@ -1,23 +1,11 @@
-# Floop — software architecture
+# Floop · software architecture
 
 **Target, not current runtime.** [Investigation](RESEARCH.md) records the
 baseline. [Design](DESIGN.md) owns semantics; [work plan](../TODO.md) owns order.
 
 ## Components and boundaries
 
-```text
-Customer site                         Floop
-  async loader → Web Component ──────→ public intake ──┐
-  project-scoped IndexedDB queue                       │
-                                      hosted form ────┤
-                                      private lookup ─┤ Hono / Node
-  React dashboard ── session + API + event stream ─────┘
-                                         │
-                               existing domain policies
-                                         │
-                        PostgreSQL + outbox ── worker → notifications
-                        private object store ← staged image uploads
-```
+![Widget, hosted form and dashboard call the Hono API. It uses private storage and PostgreSQL, with an outbox worker for notifications.](diagrams/architecture.svg)
 
 | Area | Reuse | New work |
 | --- | --- | --- |

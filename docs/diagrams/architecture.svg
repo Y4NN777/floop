@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" font-family="Arial, sans-serif">
+  <title>Proposed TypeScript architecture</title>
+  <rect width="960" height="450" rx="20" fill="#f2f6fa"/>
+  <rect x="28" y="28" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="158" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Embedded widget</text>
+  <text x="158" y="90" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">IndexedDB queue</text>
+  <path d="M158 110 V140 H480 V169" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="350" y="28" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="480" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Hosted form</text>
+  <text x="480" y="90" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Submit and follow up</text>
+  <path d="M480 110 V140 H480 V169" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="672" y="28" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="802" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Team dashboard</text>
+  <text x="802" y="90" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Session and live updates</text>
+  <path d="M802 110 V140 H480 V169" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M474 161l6 8 6 -8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="350" y="172" width="260" height="82" rx="13" fill="#d0f5e8" stroke="#c8d4df"/>
+  <text x="480" y="209" text-anchor="middle" font-size="20" font-weight="700" fill="#00685f">Hono API on Node</text>
+  <text x="480" y="234" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Access and domain rules</text>
+  <rect x="28" y="326" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="158" y="363" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Private storage</text>
+  <text x="158" y="388" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Staged images</text>
+  <rect x="350" y="326" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="480" y="363" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">PostgreSQL</text>
+  <text x="480" y="388" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Reports and outbox</text>
+  <rect x="672" y="326" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="802" y="363" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Worker</text>
+  <text x="802" y="388" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Notifications and sync</text>
+  <path d="M480 254 V290 H158 V323" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M152 315l6 8 6 -8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M480 254 V290 H480 V323" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M474 315l6 8 6 -8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M610 367 H669" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M661 361l8 6 -8 6" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

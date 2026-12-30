@@ -1,4 +1,4 @@
-# Floop — evidence status
+# Floop · evidence status
 
 The [work plan](TODO.md) describes the target. This table distinguishes source
 inspection from behavior demonstrated on the proposed stack.

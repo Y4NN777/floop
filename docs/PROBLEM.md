@@ -1,4 +1,4 @@
-# Floop — product brief
+# Floop · product brief
 
 ## Did the fix work for the person who reported it?
 
@@ -14,6 +14,8 @@ three separate conversations. We have yet to establish how often teams
 face this problem or whether they would install another tool to solve it.
 
 ## Where Floop fits alongside a help desk
+
+![Three customers report a checkout issue. After one release, one confirms the fix, one still needs help and one has yet to respond.](diagrams/outcomes.svg)
 
 | Participant | Job in the proposed workflow |
 | --- | --- |

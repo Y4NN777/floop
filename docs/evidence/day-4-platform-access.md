@@ -1,4 +1,4 @@
-# Day 4 — Platform exceptional-access evidence
+# Day 4 · Platform exceptional-access evidence
 
 ## Scope
 

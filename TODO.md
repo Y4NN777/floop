@@ -1,4 +1,4 @@
-# Floop — work plan
+# Floop · work plan
 
 Read [progress](PROGRESS.md) and the [specification](docs/SPEC.md) before
 starting. This is a proposal, not authorization to deploy or delete data.

@@ -1,4 +1,4 @@
-# Floop — pilot specification
+# Floop · pilot specification
 
 [Problem](PROBLEM.md) · [Design](DESIGN.md) · [Evidence](../PROGRESS.md)
 

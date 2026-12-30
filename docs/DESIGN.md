@@ -1,4 +1,4 @@
-# Floop — system design
+# Floop · system design
 
 [Specification](SPEC.md) · [Architecture](ARCHITECTURE.md)
 
@@ -37,6 +37,8 @@ Categories describe what was reported; status describes what the team did.
    from “Add internal note” with explicit labels and different submit actions.
 
 ## 4. Behavior
+
+![The widget queues a saved draft, retries with the same ID and marks it received only after a server receipt.](diagrams/delivery.svg)
 
 - Keep `draft → queued → sending → received` separate from the team's
   `received → under_review → awaiting_reporter → resolved → closed` workflow.
