@@ -35,7 +35,7 @@
 - [ ] Clavier et noms accessibles
 - [ ] État compréhensible sans dépendre uniquement de la couleur
 - [ ] Aucun débordement à 320 px
-- [ ] N/A — aucun changement d’interface
+- [ ] N/A · aucun changement d’interface
 
 ## Preuves exécutées
 

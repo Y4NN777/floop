@@ -1,4 +1,4 @@
-# Day 4 — D4.0 schema-entry evidence
+# Day 4 · D4.0 schema-entry evidence
 
 Status: `IN_REVIEW`
 
@@ -57,9 +57,9 @@ The `TASK-D4-000` branch passes:
 - `pnpm format:check`;
 - `pnpm lint`;
 - `pnpm typecheck`;
-- `pnpm test` — 1,205 tests;
-- `pnpm test:coverage` — API, config and domain at 100%; changed production
+- `pnpm test` · 1,205 tests;
+- `pnpm test:coverage` · API, config and domain at 100%; changed production
   modules satisfy the repository threshold;
 - `pnpm build`;
-- `pnpm test:e2e` — 26 desktop/320 px scenarios;
-- `pnpm security:scan` — zero findings.
+- `pnpm test:e2e` · 26 desktop/320 px scenarios;
+- `pnpm security:scan` · zero findings.

@@ -1,4 +1,4 @@
-# Day 3 — Gate G3 evidence index
+# Day 3 · Gate G3 evidence index
 
 Status: `IN_REVIEW`
 
@@ -64,10 +64,10 @@ The `TASK-G3-001` branch currently passes:
 - `pnpm lint`;
 - `pnpm typecheck`;
 - `pnpm test`;
-- `pnpm test:coverage` — API statements, branches, functions and lines: 100%;
+- `pnpm test:coverage` · API statements, branches, functions and lines: 100%;
 - `pnpm build`;
-- `pnpm test:e2e` — 26 desktop/320 px scenarios;
-- `pnpm security:scan` — zero findings.
+- `pnpm test:e2e` · 26 desktop/320 px scenarios;
+- `pnpm security:scan` · zero findings.
 
 ## Authoritative completion evidence
 

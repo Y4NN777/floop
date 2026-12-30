@@ -15,8 +15,8 @@ The scheduled GitHub workflow exports one stable Appwrite recovery set covering:
 
 The collector inventories Appwrite twice. It abandons the generation if any row,
 file signature, schema, bucket setting or Function setting changes while bytes are
-being read. Each entry is SHA-256 inventoried. The entire payload—including the
-manifest and paths—is encrypted with a fresh AES-256-GCM data key; that data key is
+being read. Each entry is SHA-256 inventoried. The entire payload, including the
+manifest and paths, is encrypted with a fresh AES-256-GCM data key; that data key is
 wrapped with the configured recovery key. A distinct HMAC key authenticates the
 sealed envelope and its expiry metadata.
 

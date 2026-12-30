@@ -1,4 +1,4 @@
-# ADR-004 — Application-level sensitive-data envelopes
+# ADR-004 · Application-level sensitive-data envelopes
 
 - Status: accepted
 - Date: 2026-08-23

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="404" viewBox="0 0 960 404" role="img" font-family="Arial, sans-serif">
+  <title>Offline delivery and retry after a lost receipt</title>
+  <rect width="960" height="404" rx="20" fill="#f2f6fa"/>
+  <rect x="28" y="34" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="158" y="71" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Draft</text>
+  <text x="158" y="96" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Editable on this device</text>
+  <rect x="350" y="34" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="480" y="71" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Queued</text>
+  <text x="480" y="96" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Saved in IndexedDB</text>
+  <rect x="672" y="34" width="260" height="82" rx="13" fill="#ffffff" stroke="#c8d4df"/>
+  <text x="802" y="71" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Sending</text>
+  <text x="802" y="96" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Stable operation ID</text>
+  <path d="M288 75 H348" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M340 69l8 6 -8 6" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M610 75 H670" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M662 69l8 6 -8 6" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M736 116 V182 H480 V120" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M474 128l6 -8 6 8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="608" y="168" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Offline or lost receipt</text>
+  <path d="M864 116V280" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M858 272l6 8 6 -8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="849" y="238" text-anchor="end" font-size="17" font-weight="700" fill="#00685f">Server receipt</text>
+  <rect x="672" y="283" width="260" height="82" rx="13" fill="#d0f5e8" stroke="#c8d4df"/>
+  <text x="802" y="320" text-anchor="middle" font-size="20" font-weight="700" fill="#00685f">Received</text>
+  <text x="802" y="345" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">One report stored</text>
+  <path d="M158 116V280" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M152 272l6 8 6 -8" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="175" y="209" text-anchor="start" font-size="17" font-weight="400" fill="#495c71">Storage unavailable</text>
+  <rect x="28" y="283" width="260" height="82" rx="13" fill="#ffe8d8" stroke="#c8d4df"/>
+  <text x="158" y="320" text-anchor="middle" font-size="20" font-weight="700" fill="#9d400c">Unsaved</text>
+  <text x="158" y="345" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Keep the form open</text>
+</svg>

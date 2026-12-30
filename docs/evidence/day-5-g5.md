@@ -1,4 +1,4 @@
-# Day 5 — G5 release evidence index
+# Day 5 · G5 release evidence index
 
 Status: `DONE`
 Candidate: `main` at `029175e471b263955e689c4e42d31e1cc7aaec6e`
@@ -45,50 +45,50 @@ Operational authority and rotation procedure:
 
 The current candidate contains these independently revertible outcomes:
 
-- `1d24ac1` — staged Vercel/Appwrite Production release, smoke, rollback and
+- `1d24ac1` · staged Vercel/Appwrite Production release, smoke, rollback and
   roll-forward workflow;
-- `e69db31` — authoritative Appwrite recipient resolution and scheduled SMTP
+- `e69db31` · authoritative Appwrite recipient resolution and scheduled SMTP
   outbox delivery;
-- `83cd969` — mandatory Azure Action Group routing for permanent antivirus
+- `83cd969` · mandatory Azure Action Group routing for permanent antivirus
   alerts;
-- `d5f37e8` — scheduled encrypted Production backup with dedicated OIDC
+- `d5f37e8` · scheduled encrypted Production backup with dedicated OIDC
   environment and corrected repository subject;
-- `0f01896` — Production callback/webhook fail-closed smoke;
-- `83a1b59` — exhaustive SMTP/recipient authority tests restoring the API
+- `0f01896` · Production callback/webhook fail-closed smoke;
+- `83a1b59` · exhaustive SMTP/recipient authority tests restoring the API
   authorization boundary to 100% branch coverage;
-- `809c42f` — Production authority rotation and rollback runbook;
-- `081c789` — reproducible Azure Production bootstrap with environment-bound
+- `809c42f` · Production authority rotation and rollback runbook;
+- `081c789` · reproducible Azure Production bootstrap with environment-bound
   OIDC, resource-group-scoped deployment authority and alert routing;
-- `f34788f` — exact Vercel candidate/previous deployment identity checks across
+- `f34788f` · exact Vercel candidate/previous deployment identity checks across
   promotion, rollback and roll-forward;
-- `73dcb10` — immutable Production scanner image built and published for the
+- `73dcb10` · immutable Production scanner image built and published for the
   exact protected workflow commit before Azure deployment;
-- `2af346c` — real Azure Monitor Action Group test notification submitted after
+- `2af346c` · real Azure Monitor Action Group test notification submitted after
   scanner readiness without retaining or printing the receiver.
-- `c4558a6` — dedicated protected Preview SLO workflow reusing the existing
+- `c4558a6` · dedicated protected Preview SLO workflow reusing the existing
   ephemeral Preview acceptance authority with only `contents: read` permission.
-- `e55b93c` — exact Preview candidate deployment before the protected SLO load.
-- `50b3566`, `dd55b50` — fail-closed release cleanup restores the exact
+- `e55b93c` · exact Preview candidate deployment before the protected SLO load.
+- `50b3566`, `dd55b50` · fail-closed release cleanup restores the exact
   previous Vercel deployment and ready Appwrite Function deployment whenever
   promotion or any subsequent Production verifier fails.
-- `63e2369` — curated session evidence rejects literal personal email while raw
+- `63e2369` · curated session evidence rejects literal personal email while raw
   Codex snapshots remain outside the scan and Git history.
-- `7f1faa7` — Production creates and deletes a non-sensitive Appwrite marker,
+- `7f1faa7` · Production creates and deletes a non-sensitive Appwrite marker,
   then proves it remains absent across Function rollback and roll-forward.
-- `98bdfeb` — scheduled Production backup rejects mismatched environment labels,
+- `98bdfeb` · scheduled Production backup rejects mismatched environment labels,
   missing Preview comparison authority and shared Preview/Production projects.
-- `99826f6` — protected Production release proves one real non-sensitive SMTP
+- `99826f6` · protected Production release proves one real non-sensitive SMTP
   handoff plus retryable and terminal transport classification without exposing
   or installing the verification recipient in the Function.
-- `84eb5d6` — Production release rejects GitHub or GitLab callbacks that do not
+- `84eb5d6` · Production release rejects GitHub or GitLab callbacks that do not
   equal their exact route on the configured Production Function origin.
-- `499cc12` — the scanner health contract exposes its immutable source commit,
+- `499cc12` · the scanner health contract exposes its immutable source commit,
   and both deployment and release gates reject a healthy scanner from any
   other candidate.
-- `110da77` — the release workflow injects `GITHUB_SHA` into the Appwrite
+- `110da77` · the release workflow injects `GITHUB_SHA` into the Appwrite
   Function and Vercel PWA builds, whose public health/metadata must both prove
   that exact candidate before release readiness can pass.
-- `67f9cf5` — the PWA identity proof reads the explicitly revalidated
+- `67f9cf5` · the PWA identity proof reads the explicitly revalidated
   `/index.html` response so a cached route projection cannot satisfy or
   destabilize candidate verification.
 
@@ -114,7 +114,7 @@ final G5 browser gate.
 These results prove code and policy behavior only. They do not prove deployed
 G5 or Production behavior.
 
-## Protected G5 result — 2026-09-13
+## Protected G5 result · 2026-09-13
 
 Run [34729440154](https://github.com/Y4NN777/y7-feedback-mngt-system/actions/runs/34729440154)
 proved the merged `main` candidate through recovery, source scan, deployed G3/G4
@@ -140,7 +140,7 @@ verified the exact active release without redeploying it and passed
 SLO-006..010, but measured critical API P95 1,074 ms against 500 ms. No
 unchanged blind rerun is accepted as stronger evidence.
 
-## Protected final G5 result — 2026-09-14
+## Protected final G5 result · 2026-09-14
 
 [Run 34793991069](https://github.com/Y4NN777/y7-feedback-mngt-system/actions/runs/34793991069)
 passed in 18 minutes 37 seconds against exact merged `main` SHA
@@ -171,7 +171,7 @@ is stronger evidence because PRs
 authoritative measurement origin and added a signed real-scanner preflight;
 it is not an unchanged retry.
 
-## Production recovery backup — 2026-09-13
+## Production recovery backup · 2026-09-13
 
 [Run 34731029856](https://github.com/Y4NN777/y7-feedback-mngt-system/actions/runs/34731029856)
 authenticated through the environment-bound Azure workload identity, read the

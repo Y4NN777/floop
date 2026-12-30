@@ -1,4 +1,4 @@
-# AGENTS.md — Engineering Contract
+# AGENTS.md · Engineering Contract
 
 These repository-wide instructions govern implementation. A design proposal
 does not authorize implementation, deployment or deletion.
@@ -120,15 +120,15 @@ Evidence: <commands or evidence path>
 
 Allowed types:
 
-- `feat` — product or domain behavior;
-- `fix` — correction of verified behavior;
-- `test` — independently useful passing test coverage;
-- `refactor` — behavior-preserving structure;
-- `perf` — measured performance improvement;
-- `docs` — documentation or evidence only;
-- `build` — dependencies or build system;
-- `ci` — CI or repository automation;
-- `chore` — repository maintenance with no product behavior.
+- `feat` · product or domain behavior;
+- `fix` · correction of verified behavior;
+- `test` · independently useful passing test coverage;
+- `refactor` · behavior-preserving structure;
+- `perf` · measured performance improvement;
+- `docs` · documentation or evidence only;
+- `build` · dependencies or build system;
+- `ci` · CI or repository automation;
+- `chore` · repository maintenance with no product behavior.
 
 Preferred scopes are `repo`, `web`, `domain`, `api`, `auth`, `routing`,
 `intake`, `attachments`, `providers`, `observability`, and `e2e`.
@@ -164,7 +164,7 @@ Do not start a task until it has:
 - deterministic fixtures and required real-service evidence identified;
 - dependency and blocker state resolved.
 
-### 4.2 BDD — define behavior first
+### 4.2 BDD · define behavior first
 
 For each requirement slice:
 
@@ -186,7 +186,7 @@ Scenario: INV-ACCESS-001 reference alone does not authorize retrieval
   And the response does not reveal whether the reference exists
 ```
 
-### 4.3 TDD — red, green, refactor
+### 4.3 TDD · red, green, refactor
 
 For each scenario:
 
@@ -341,7 +341,7 @@ SOLID compliance must remain pragmatic:
 - Parse and validate every request at the boundary before authorization or
   persistence.
 - Authenticate or validate proof, derive scope, authorize action, then access
-  data—in that order.
+  data in that order.
 - Return typed, stable, non-disclosing errors mapped to documented `ERR-*`
   outcomes.
 - Require idempotency keys for retryable mutations and payload-hash conflicts
