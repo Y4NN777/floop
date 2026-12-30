@@ -45,6 +45,15 @@ Cache at most 50 summaries per account and project in IndexedDB for
 offline review. Exclude attachments, notes and message bodies. Require
 online authorization for writes and purge summaries on access denial.
 
+## Project configuration
+
+Create a project with a hosted URL and public embed key. Both intake paths
+write to the same inbox. Accept reports before any release or integration
+exists. Store the disclosed build version as optional context. A maintainer
+confirms rollout per report before issuing a verification request.
+Resolve the outbound channel per linked report so projects in the same
+workspace can use different support workflows.
+
 ## Contracts and storage
 
 - **F2.** POST /v2/projects/{key}/reports accepts operation ID, category,
@@ -55,9 +64,10 @@ online authorization for writes and purge summaries on access denial.
   commands. Store the source version with every report.
 - **F6.** Scope releases by project and version. Enforce uniqueness on
   (project, report, release) for verification rows. Use composite foreign
-  keys to keep both sides in the same project. Check rollout and permission
+  keys to keep both sides in the same project. Check the maintainer-confirmed rollout
   before dispatch. Freeze the delivery channel. Deduplicate invitations by
-  verification ID. Count delivery only after thread or provider confirmation.
+  verification ID. In release 1, count delivery when the thread write is committed. In release 2,
+  count it after provider confirmation.
 - **Responses.** POST /v2/verifications/{id}/responses verifies the report
   proof and accepts an operation ID, expected revision and one of fixed,
   persistent or not_tried. Deduplicate before rejecting a stale revision.

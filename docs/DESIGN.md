@@ -78,7 +78,7 @@ shapes. A v2 report never needs a fabricated v1 field.
 A maintainer links reports from one project to a deployed release and
 confirms who received it. A report can be checked against multiple releases.
 Each report and release pair has one invitation. Record the selected channel
-and the reporter’s contact permission before delivery.
+before delivery.
 
 | Event | Per-report state | Team action |
 | --- | --- | --- |
@@ -92,8 +92,8 @@ new release starts a separate check. Team status and ticket status change
 independently. Silence counts as awaiting reply. Show all four counts even
 when a category is empty.
 
-**Release 1.** Deliver the request in the Floop thread. Present the private
-return instructions at submission. On return, verify the reference and proof
+**Release 1.** Deliver the request by writing it to the Floop thread. Do not
+send an external message. Present the private return instructions at submission. On return, verify the reference and proof
 before showing the affected version and the three answer buttons.
 
 **Release 2.** Route linked tickets through Frappe only. Support sends the
