@@ -11,6 +11,28 @@ Source review at [e57077e](https://github.com/Y4NN777/floop/tree/e57077ef4e3875f
 | Session and notification adapters depend on Appwrite. | Use Better Auth and event streams with cursor refresh. | Revoke membership during reconnect. |
 | Release and recovery jobs span multiple providers. | Rehearse migration before switching traffic. | Compare restored files, records, permissions, jobs and deletion history. |
 
+## Validated product decisions carried forward
+
+The pre-refactor product requirements validated 21 decisions (PD-001 to
+PD-021) with the evidence indexed in [progress](../PROGRESS.md). Floop keeps
+them unless this table says otherwise.
+
+| Decision area | Status in Floop |
+| --- | --- |
+| Workspace isolation, project slugs with redirects, fixed maintainer roles | Unchanged. |
+| Accountless retrieval, conversation, lifecycle history and reopening | Unchanged. |
+| Reporter-visible messages separate from internal notes | Unchanged. |
+| Structured `bug`, `suggestion`, `review` types with required fields | Evolves: the v2 widget accepts one message for any category; the v1 structured parser is preserved for existing data and clients. |
+| Intentional context only; no hidden fingerprinting or surveillance | Unchanged. |
+| Attachment policy (types, 10 MB, five per submission, content validation) | Unchanged for the hosted flow; the v2 widget stages one optional image. |
+| In-product and email notifications | Unchanged. |
+| Anonymization, soft deletion, 30-day purge, audited restoration | Unchanged. |
+| Abuse rate limits with HTTP 429 | Unchanged. |
+| Exceptional access: independent approval, one hour, audited | Unchanged. |
+| Daily backups, 30-day retention, RPO 24 h, RTO 4 h | Unchanged as objectives; the implementation moves to PostgreSQL and R2. |
+| GitHub/GitLab.com optional connections with consent before public publication | Unchanged. Frappe Helpdesk is added in release 2 as a support-desk integration, not a replacement. |
+| Explicit non-goals: no identity provider, no community voting, no autonomous AI actions, no unconsented publication, no reading of undisclosed client data | Unchanged. Release 3 assistance produces reviewed drafts only. |
+
 ## Product comparison
 
 Public product materials reviewed 2026-12-30. The comparison uses each vendor’s published capabilities.

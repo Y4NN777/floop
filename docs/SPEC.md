@@ -62,6 +62,26 @@ or access denial. Test offline reopening and permission loss on reconnect.
 - F8 limits assistant output to reviewable drafts. Internal notes and
   cross-project evidence are excluded.
 
+## Behavior preserved through migration (F5)
+
+The migration rehearsal compares each row between the Appwrite deployment
+and its replacement on a restored copy. The baseline is the
+[existing evidence](../PROGRESS.md#what-the-existing-work-demonstrates).
+
+| Capability | Behavior to preserve |
+| --- | --- |
+| Project routing | Globally unique slugs; historical slugs redirect after a rename. |
+| Reporter access | Reference plus separate proof; denial reveals nothing about existence; no account required. |
+| Conversation | Reporter-visible replies stay separate from internal notes; lifecycle history and reopening survive migration. |
+| Notifications | In-product scoped feed and email with durable delivery attempts. |
+| Attachments | JPEG, PNG, WebP, GIF, PDF, TXT and CSV only; at most 10 MB per file and five files per submission; content validated; private storage; the v2 widget form itself stages one optional image. |
+| Provider sync | GitHub/GitLab.com connections chosen by the Workspace Owner; one active linked issue per report; bidirectional state and reporter-visible conversation; explicit reporter consent before publication to a public repository; internal notes, proofs, identifiers and attachments never synchronized. |
+| Intelligence | Workspace-scoped filtering, grouping and comparison with provenance. |
+| Privacy | Immediate anonymization when required; immediate soft deletion; audited restoration before purge after 30 days; no restoration after purge. |
+| Abuse bounds | 60 requests/min/IP, 10 submissions/min/IP, 20 uploaded files/min/IP, 30 feedback/hour/identity/project; excess receives HTTP 429. |
+| Exceptional access | Independently approved, justified, resource-scoped grants of at most one hour, audited, with post-incident review for critical use; no standing operator access. |
+| Recovery | Daily encrypted backups retained 30 days; deletion replay before exposure; objectives RPO 24 h and RTO 4 h. |
+
 ## Acceptance examples
 
 | ID | Given / when | Required observation |

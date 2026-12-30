@@ -21,9 +21,23 @@ to the team with the affected version attached.
 
 ## What works today
 
-The current Y7 Feedback app accepts reports through a hosted project link.
-Teams can review reports, add internal notes and reply privately. The app
-uses TypeScript, React and Appwrite.
+The current Y7 Feedback app is built with TypeScript, React and Appwrite.
+Reporters submit structured bug, suggestion and review reports in French or
+English through hosted project links, attach evidence files and receive a
+reference plus a separate proof to return without an account. They can follow
+the status, reply, and request deletion.
+
+Teams work in a workspace-scoped workbench where internal notes stay separate
+from reporter-visible replies, lifecycle history and reopening are preserved,
+and product intelligence groups reports within a workspace. In-product and
+email notifications, content-validated private attachments, anonymization and
+soft deletion with a 30-day purge, audited exceptional access, abuse rate
+limits and tested backup and recovery procedures are implemented. GitHub and
+GitLab.com issues can mirror a report's visible state and conversation, with
+explicit reporter consent before anything reaches a public repository.
+
+Verified capabilities and evidence are indexed in
+[progress](PROGRESS.md) and the [day-5 release evidence](docs/evidence/day-5-g5.md).
 
 ## Release plan
 

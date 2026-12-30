@@ -14,6 +14,9 @@ A workspace owns projects and membership. A project owns feedback. Each
 report preserves its original source, optional context, attachments,
 messages and state history. Reporter attribution is not an access grant.
 Categories describe what was reported; status describes what the team did.
+The existing lifecycle states, history and reopening behavior are preserved;
+the [migration parity matrix](SPEC.md#behavior-preserved-through-migration-f5)
+lists every carried-over behavior the redesign must not regress.
 
 ## 3. Functional view
 
