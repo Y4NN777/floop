@@ -13,6 +13,10 @@ need emerges. Record counterexamples as well as positive observations.
 
 ## Establish the technical baseline
 
+Measure the host page, queue, image memory and inbox using the
+[performance plan](docs/PERFORMANCE.md). Compare indexed replay with the
+existing scans before deciding whether to change the schema.
+
 **First design decision:** should a suggestion require a reason, or should
 every category accept one message like the reference? Prototype both with
 the same feedback example before finalizing the data contract.

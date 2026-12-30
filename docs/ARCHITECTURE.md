@@ -38,6 +38,9 @@ would retain the dependency we intend to remove.
 
 ## Persistence and concurrency
 
+Apply the [performance plan](PERFORMANCE.md) to queue selection, image
+processing and inbox pagination. Check bounded memory as well as latency.
+
 - Persist a stable operation ID and payload digest with the draft. Retry on
   reconnect or the next widget load, not on a promise of background execution
   after the tab closes. Namespace by environment, project and reporter session.
