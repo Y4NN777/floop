@@ -3,7 +3,7 @@
 Status: `DONE`
 Candidate: `main` at `029175e471b263955e689c4e42d31e1cc7aaec6e`
 Authoritative progress ledger:
-[`2026-08-27-day-3-day-5.md`](../sessions/plans/2026-08-27-day-3-day-5.md)
+[`2026-08-27-day-3-day-5.md`](https://github.com/Y4NN777/floop/blob/e57077ef4e3875f9a66b74b53b14d9d07e8c6643/docs/sessions/plans/2026-08-27-day-3-day-5.md)
 
 This index links the evidence required by D5.1–D5.6. It does not turn an
 implemented verifier into passing real-service evidence. A row remains

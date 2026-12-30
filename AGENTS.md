@@ -1,15 +1,28 @@
 # AGENTS.md — Engineering Contract
 
-These repository-wide instructions govern all implementation work, including
-the Day 1 and Day 2 Goal plan. They do not authorize development by themselves.
+These repository-wide instructions govern implementation. A design proposal
+does not authorize implementation, deployment or deletion.
+
+## Read before changing behavior
+
+Start with [current evidence](PROGRESS.md) and the [work plan](TODO.md).
+Use the [product brief](docs/PROBLEM.md) for intent, [specification](docs/SPEC.md)
+for acceptance, [system design](docs/DESIGN.md) for behavior and
+[architecture](docs/ARCHITECTURE.md) for implementation boundaries.
+[Research](docs/RESEARCH.md) is not a requirement. Record observed results
+in [verification](docs/verification/README.md).
+
+The target architecture differs from the deployed Appwrite contract below.
+Resolve conflicts before implementation; do not apply a proposed migration
+to running services.
 
 ## 1. Repository and personal GitHub identity
 
 The intended repository is owned by the personal GitHub account `Y4NN777`.
-The locally configured origin is:
+The personal SSH destination is:
 
 ```text
-git@github-personal:Y4NN777/y7-feedback-mngt-system.git
+git@github-personal:Y4NN777/floop.git
 ```
 
 Before the first development commit, validate all four identity layers:

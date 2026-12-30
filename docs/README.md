@@ -1,78 +1,25 @@
-# Y7 Feedback Documentation
+# Floop documentation
 
-Y7 Feedback is a multi-project feedback platform built around a continuous loop
-between Reporters and the people improving a product.
+Use [7SWE](https://github.com/MF-Open-Space/7SWE-TF) iteratively. A failing
+check can change the design; a misunderstood user need can change the spec.
+These documents describe the proposed next release, not a second deployed system.
 
-The documents in this directory describe the product, its observable behavior,
-its domain model, and its architecture.
+| Question | Where the answer belongs |
+| --- | --- |
+| Frame: who benefits and why? | [Problem](PROBLEM.md) |
+| What must hold in success and failure? | [Specification](SPEC.md) |
+| Design: how do people and systems interact? | [System design](DESIGN.md) |
+| Where does the software enforce those rules? | [Architecture](ARCHITECTURE.md) |
+| What supports or challenges that choice? | [Investigation](RESEARCH.md) |
+| Build: what is the next reversible change? | [Work plan](../TODO.md) |
+| Verify: what has actually been demonstrated? | [Progress](../PROGRESS.md) and [verification records](verification/README.md) |
 
-## Product
+The existing deployment still uses the [release](runbooks/production-release.md)
+and [recovery](runbooks/recovery.md) procedures and the [sensitive data
+decision](architecture/ADR-004-application-sensitive-data-envelopes.md).
+Do not apply these procedures to the proposed backend. [Previous release
+evidence](evidence/day-5-g5.md) does not prove replacement parity.
 
-The platform captures structured feedback and its relevant Context, preserves
-the conversation and treatment history, and supports analysis across Reporters,
-versions, screens, features, themes, and time.
-
-Projects may optionally connect selected GitHub or GitLab.com repositories and
-link a Feedback item to one synchronized external issue without making the
-repository the Project identity.
-
-Projects use direct public routes under `feedback.y7labs.studio`. Workspace data
-is isolated, Reporter identity remains independent from authentication, and the
-service root exposes no public Project or Workspace directory.
-
-## Core Model
-
-```text
-Workspace 1 --- * Project 1 --- * Feedback 1 --- 0..* Attachment
-```
-
-- **Workspace** owns the customer boundary and its data.
-- **Project** is the product or application receiving Feedback.
-- **Reporter** is the source or subject of Feedback.
-- **Feedback** contains source content, Context, conversation, lifecycle,
-  history, Attachments, notifications, and derived analysis.
-- **Attachment** is private evidence owned by one Feedback item.
-- **Source Connection** associates a Project with a selected GitHub or
-  GitLab.com repository.
-- **External Issue Link** connects one Feedback to at most one active provider
-  issue under the visibility and consent contract.
-
-## Document Map
-
-1. [Product Requirements](./01_PRD.md) — purpose, actors, scope, and product
-   decisions.
-2. [System Requirements](./02_SRS.md) — testable functional and non-functional
-   requirements.
-3. [Core Contract](./03_CONTRACT.md) — observable guarantees, permissions,
-   lifecycle rules, and invariants.
-4. [Responsibilities](./04_RESPONSIBILITIES.md) — ownership of domain rules and
-   system behavior.
-5. [Modeling](./05_MODELING.md) — use cases, activities, lifecycle, identities,
-   relationships, and cardinalities.
-6. [Decision Traceability](./06_DECISION_TRACEABILITY.md) — links between product
-   decisions, requirements, contracts, responsibilities, and models.
-7. [Architecture](./07_ARCHITECTURE.md) — frontend, Appwrite, persistence,
-   offline synchronization, security, recovery, and observability.
-8. [Architecture Decisions](./08_ARCHITECTURE_DECISIONS.md) — architectural
-   choices, alternatives, and consequences.
-
-Supporting research:
-
-- [Root Experience Study](./research/ROOT_EXPERIENCE.md)
-
-## Technology
-
-- React, TypeScript, and Vite;
-- TanStack Query and IndexedDB;
-- installable, connectivity-aware PWA;
-- Vercel for frontend delivery;
-- Appwrite for authentication, trusted Functions, TablesDB, private Storage,
-  scheduled work, and Realtime.
-- GitHub App and GitLab.com OAuth integrations for selected repository metadata
-  and issue synchronization.
-
-## Product Boundaries
-
-Y7 Feedback does not include billing, plans, configurable role builders, custom
-customer domains, public Feedback boards, community voting, a marketplace, or
-autonomous product decisions.
+For previous requirement IDs and retired plans, consult the
+[pre-refactor snapshot](https://github.com/Y4NN777/floop/tree/e57077ef4e3875f9a66b74b53b14d9d07e8c6643/docs).
+The new pilot scope does not repeal existing production guarantees.
