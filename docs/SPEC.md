@@ -17,6 +17,16 @@ account and project. Label offline data with its last sync time. Require
 a connection for edits. Clear cached summaries on logout, account switch
 or access denial. Test offline reopening and permission loss on reconnect.
 
+## Acceptance by project context
+
+| Scenario | Expected result |
+| --- | --- |
+| Student demo · F1, F2, F4 | Submit from a hosted link on a phone. Retrieve a reply with proof. Complete the flow without configuring a release or help desk. |
+| Freelance preview · F2, F4 | Collect feedback in two client projects. A reference and proof from one project cannot open the other discussion. |
+| Startup rollout · F6 | Link two reports to one fix. After the maintainer confirms rollout for the first reporter, only that report receives an invitation. The second stays pending until the maintainer confirms its rollout. |
+| Small business · F3, F4 | One team member records an internal note from a phone. A second replies from desktop. The reporter sees only the reply. |
+| Tech company · F6, F7 | Link two tickets to separate reports for one fix. A persistent failure on one ticket leaves the other ticket’s outcome unchanged. |
+
 ## Release verification and integrations
 
 | ID | Release | Acceptance test |
@@ -44,7 +54,7 @@ or access denial. Test offline reopening and permission loss on reconnect.
   items for up to seven days from the last user edit. Show the expiry before
   saving. On expiry purge local content and stop replay. Clear the previous
   identity’s local data on explicit logout or account switch.
-- F6 requires confirmed rollout and permission to request a retry. An
+- F6 requires the maintainer to confirm rollout for each report before requesting a retry. An
   undelivered request stays outside the response denominator. Each delivered
   report counts once per release using its latest answer.
 - F7 keeps ticket ownership and customer messaging in Frappe for linked

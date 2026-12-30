@@ -1,21 +1,32 @@
 # Floop · product decision
 
-**Help small web agencies find out whose problem survived a release.**
+**Give developers a way to collect feedback inside the app they ship and
+follow up with the person who sent it.**
 
-An agency maintains several client applications. Three customers report
-checkout failures. A developer ships a fix. One customer can now pay,
-one still sees an error and one has yet to reply. The agency needs to
-follow up with the right person without mixing client data or asking the
-customer to explain the problem again.
+The first useful result is a message from a user, visible in the right
+project inbox with enough context to reply. A developer can get there
+with one script and a project key. The same project can receive feedback
+through a hosted link.
+
+## Who uses Floop
+
+These examples show how the workflow changes with the project.
+
+| Context | Example | Product decision |
+| --- | --- | --- |
+| Computer science student | A classmate tests a course project on a phone and spots a broken form. | Share a hosted link or embed the widget. Let the tester send a message and optional screenshot without creating an account. |
+| Freelancer | A client reviews a preview build and asks for a change. | Keep the discussion in that project. Let the client return privately to check the revision. |
+| Startup | Early users report a problem during signup after a deployment. | Include the disclosed app version and group related reports. Ask each affected user to retry after rollout. |
+| Small business | One person reads feedback on a phone and another works on the fix. | Give authorized project members a shared mobile inbox with separate internal notes and user replies. |
+| Tech company | Support handles a ticket while engineering deploys a fix in stages. | Keep correspondence in the connected help desk. Track who received the fix and send each outcome back to the right ticket. |
+
+## When a fix ships
+
+Three people report the same checkout failure. After a release, one can
+pay, one still sees an error and one has yet to reply. The developer can
+follow up on the remaining error without sharing anyone else’s conversation.
 
 ![Three private reports lead to one fix and three distinct outcomes.](diagrams/outcomes.svg)
-
-## First customer and first job
-
-Sell to the agency lead who owns support across several client projects.
-Start with agencies that regularly receive repeat bug reports. A freelancer
-can use the same workflow with one project. The unit of value is a report
-whose outcome the team can trace to a specific release.
 
 ## Release 1 · private verification
 
@@ -23,11 +34,11 @@ whose outcome the team can trace to a specific release.
 2. A user selects a category and writes one message on the affected screen.
    The form saves locally through connection drops and accepts an optional image.
 3. A maintainer reviews reports in a responsive inbox, groups related reports
-   within a project and records the version that reached each reporter.
+   within a project and confirms which reporter received the fix.
 4. The maintainer requests a retry in each eligible private conversation.
    The reporter returns with a reference and separate proof, without an account.
 5. The dashboard shows confirmed fixes, persistent failures, people who have
-   yet to try and people who have yet to respond. A persistent failure returns
+   not tried it and people who have not responded. A persistent failure returns
    to the maintainer with its original context.
 
 Ship a French and English web widget and an installable responsive PWA.
@@ -40,8 +51,8 @@ so that permissions and current status are checked before each change.
 Frappe owns tickets, assignments, service levels and customer correspondence.
 Floop owns in-app evidence, the link to a deployed version and the individual
 outcome. Use Frappe as the sole outbound channel for linked tickets.
-Independent teams keep the Floop inbox. This lets an agency add verification
-without requiring support staff to monitor two queues.
+Unlinked projects use the Floop inbox. Support staff can follow the
+verification result in the ticket they already manage.
 
 ## Release 3 · assisted triage
 
@@ -51,15 +62,14 @@ change to a ticket. Private notes stay with the team.
 
 ## Adoption and success
 
-Recruit five maintainers through agency contacts and Frappe implementers.
-Run the first two pilots with teams that can show a recent repeated bug.
-Use a real release as the onboarding task. Count installation, first report,
-first verification request and repeat use on the following release.
+Measure time from project creation to the first real report. Count hosted
+links and widget installs separately. For one-off projects, record whether
+the tester receives a private reply. For ongoing projects, also measure
+repeat use after a subsequent deployment.
 
-Measure confirmed fixes and persistent failures separately, each divided by
-all distinct reports with a delivered invitation for that release. Keep silent reporters in the
-denominator. Expand outreach after both pilot teams repeat the workflow and
-each finds a missed failure or reduces staff time per report against its
-previous release. Otherwise improve the step with the largest drop in use.
+For each release, divide confirmed fixes and persistent failures separately
+by the number of distinct reports with a delivered invitation. Keep silent
+reporters in the denominator. For connected tickets, verify that each answer
+reaches the right ticket once.
 
 [Research](RESEARCH.md) · [Acceptance criteria](SPEC.md) · [Delivery order](../TODO.md)

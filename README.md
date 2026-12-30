@@ -1,10 +1,12 @@
 # Floop
 
-**Did the fix work for the people who reported it?**
+**Collect feedback inside your app and find out whether the fix worked.**
 
-Floop helps small web agencies collect feedback, discuss it privately and
-follow up with the people affected. Reporters can return without creating
-an account.
+Floop is for computer science students, freelancers and developers at
+startups, small businesses and tech companies. Share a project link for
+a class demo, embed a widget in a client preview or collect feedback
+directly in a live product. Reports go to the project inbox, where you
+can reply privately. Reporters can return without a Floop account.
 
 ## Three reports, one checkout fix
 
@@ -13,9 +15,8 @@ ships a fix. Who can pay now, and who still needs help?
 
 ![One customer confirms the fix, one still has the problem and one has yet to reply.](docs/diagrams/outcomes.svg)
 
-The first Floop release gives small web agencies a private answer for each
-report. A maintainer links the reports to a deployed fix. Each person can
-retry and answer in their own conversation. A persistent failure goes back
+In the first release, a maintainer links the reports to a deployed fix.
+Each person can retry and answer in their own conversation. A persistent failure goes back
 to the team with the affected version attached.
 
 ## What works today
@@ -31,7 +32,7 @@ uses TypeScript, React and Appwrite.
 2. **Frappe Helpdesk.** Bring the outcome into the support team’s existing
    ticket while Floop tracks each report against a release.
 3. **Assisted triage.** Suggest related reports and draft reproduction steps
-   for a maintainer to review.
+   for human review.
 
 Start with the [product decision](docs/PROBLEM.md) and [delivery order](TODO.md).
 

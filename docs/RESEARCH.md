@@ -24,15 +24,21 @@ Public product materials reviewed 2026-12-30. The comparison uses each vendor’
 
 ## Field experiment
 
-1. Invite five maintainers through agency contacts and Frappe implementers.
-   Trace a recent repeated bug from intake to release using redacted examples.
-2. Select two agencies with recurring reports and two upcoming releases.
-   Record staff time per report and persistent failures found through their
-   current support process, including existing automation.
-3. Walk through the workflow manually, then use isolated Floop projects for
-   the pilot. Count unique delivered requests and all four outcomes per release.
-4. Apply the [adoption rule](PROBLEM.md#adoption-and-success). Review each
-   onboarding drop with the agency lead and record a concrete improvement.
+Use the [project contexts](PROBLEM.md#who-uses-floop) to select a task
+that fits the participant’s own project. Record the entry point, time to
+first report and any step that required help.
+
+- For a student demo, watch a tester submit from a phone and retrieve the reply.
+- For a freelance review, check that the client can return to the correct
+  preview discussion while another client’s project stays private.
+- For a startup deployment, follow a report through a retry on the next build.
+- For a small business, observe the handoff from the person reading the
+  inbox to the person replying. Check that internal notes stay private.
+- For a tech company using Frappe, trace a linked ticket through a staged
+  rollout and reconcile the response against the original ticket in release 2.
+
+Evaluate each task against its own [success measure](PROBLEM.md#adoption-and-success).
+Record the point of abandonment and the participant’s explanation.
 
 ## Documentation precedents
 
