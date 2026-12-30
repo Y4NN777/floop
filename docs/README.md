@@ -2,7 +2,7 @@
 
 Use [7SWE](https://github.com/MF-Open-Space/7SWE-TF) iteratively. A failing
 check can change the design; a misunderstood user need can change the spec.
-These documents describe the proposed next release, not a second deployed system.
+The product brief defines release scope. The work plan defines delivery order.
 
 | Question | Where the answer belongs |
 | --- | --- |
@@ -18,9 +18,8 @@ These documents describe the proposed next release, not a second deployed system
 The existing deployment still uses the [release](runbooks/production-release.md)
 and [recovery](runbooks/recovery.md) procedures and the [sensitive data
 decision](architecture/ADR-004-application-sensitive-data-envelopes.md).
-Do not apply these procedures to the proposed backend. [Previous release
-evidence](evidence/day-5-g5.md) does not prove replacement parity.
+Use [previous release evidence](evidence/day-5-g5.md) to design the migration rehearsal.
 
 For previous requirement IDs and retired plans, consult the
 [pre-refactor snapshot](https://github.com/Y4NN777/floop/tree/e57077ef4e3875f9a66b74b53b14d9d07e8c6643/docs).
-The new pilot scope does not repeal existing production guarantees.
+Preserve existing production guarantees through cutover.

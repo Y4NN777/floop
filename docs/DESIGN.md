@@ -18,12 +18,12 @@ Categories describe what was reported; status describes what the team did.
 ## 3. Functional view
 
 1. **Install.** Project settings show a copyable script and a live preview.
-   Offer a floating launcher, an inline card like the reference, or an
+   Offer a floating launcher, an inline card or an
    existing button calling `Floop.open()`. Show reply estimates only when
    backed by actual response data. Provide a hosted link if scripts are blocked.
 2. **Compose.** Open a focused dialog on desktop and a full-height sheet on
    narrow screens. Use category buttons, a labelled text field and counter,
-   then image upload, paste and optional screen capture. Keep the action
+   then single-image upload, paste and optional screen capture. Keep the action
    reachable above the mobile keyboard. Restore focus and preserve the draft
    on close or language change.
 3. **Review.** Show image previews with remove controls and disclose the
@@ -51,13 +51,15 @@ Only an explicit user correction starts a new operation after rejection.
 
 ## 5. Information
 
-**A real contract mismatch:** `packages/domain/src/feedback.ts` requires a
-problem for bugs, proposal and rationale for suggestions, and experience and
-appreciation for reviews. The reference uses one text area for every category.
-For the pilot, map Bug to problem and reveal short follow-up fields for
-suggestions and reviews. Treat UX and Performance as optional labels, not
-new lifecycle types. Never fabricate a rationale. If one field is essential,
-version the intake contract and test both payloads before changing validation.
+The v2 form defaults to Bug and offers Feature request and Review. The
+message is the only required text field. Accept 1 to 2,000 Unicode code
+points after trimming. UX, Performance and Content quality are labels.
+Map Feature request to the suggestion type. A reason and additional review
+details are optional. Preserve submitted text verbatim alongside labels.
+
+Decode legacy requests with the v1 schema, including required suggestion
+rationale and review appreciation. Store the source version and render both
+shapes. A v2 report never needs a fabricated v1 field.
 
 ## 6. Trust and visibility
 
@@ -71,36 +73,38 @@ version the intake contract and test both payloads before changing validation.
   receive scoped updates only. On stream interruption, fetch missed changes
   from the last cursor. Clear private caches on logout and partition by account.
 
-## Exploration: support, engineering and verification
+## Release verification
 
-This scenario extends the [product hypothesis](PROBLEM.md) beyond the pilot
-requirements. It is a design to test, not a commitment to an integration.
+A maintainer links reports from one project to a deployed release and
+confirms who received it. A report can be checked against multiple releases.
+Each report and release pair has one invitation. Record the selected channel
+and the reporter’s contact permission before delivery.
 
-1. Support keeps each customer ticket in Frappe. A maintainer links reports
-   within one project to a suspected issue. A mistaken link can be removed
-   without merging conversations or changing the original reports.
-2. An assistant may suggest related reports, cite the evidence for a match,
-   flag missing version information and draft a reproduction checklist.
-   Treat report text as untrusted data. Limit suggestions to authorized
-   material, omit internal notes and require human review before linking,
-   messaging, publishing or changing a ticket.
-3. Engineering records which release reached which users. A merged change
-   alone is insufficient. If rollout or contact permission is unknown,
-   wait rather than sending a misleading prompt.
-4. Support chooses one channel per reporter. Ask whether the problem still
-   occurs on the affected screen. A reply applies to that report and release
-   only. Silence and “haven’t tried” remain unknown. A persistent failure
-   returns to the maintainer with the new observation and original context.
+| Event | Per-report state | Team action |
+| --- | --- | --- |
+| Invitation delivered | Awaiting reply | Show the request in the private thread. |
+| Reporter selects “I haven’t tried” | Not tried | Keep the same request available. |
+| Reporter selects “Fixed” | Confirmed | Record the version and time. |
+| Reporter selects “Still happening” | Persistent | Return the report to review with its evidence. |
 
-Track ticket status, deployment and reporter confirmation independently.
-Never close a ticket automatically from a release event. If synchronization
-fails, show the pending handoff and reconcile by report, release and channel
-before retrying. A ticket reference alone must never expose another report.
+A later answer updates the current outcome and preserves its history. A
+new release starts a separate check. Team status and ticket status change
+independently. Silence counts as awaiting reply. Show all four counts even
+when a category is empty.
 
-Test first with fictional data: three tickets, one release, one confirmed
-fix, one persistent failure and one silent reporter. Repeat the release
-event. Expect three distinct outcomes, no duplicate prompts and no shared
-private correspondence. Validate Frappe capabilities separately.
+**Release 1.** Deliver the request in the Floop thread. Present the private
+return instructions at submission. On return, verify the reference and proof
+before showing the affected version and the three answer buttons.
+
+**Release 2.** Route linked tickets through Frappe only. Support sends the
+request through the existing conversation. The reporter uses the private
+Floop page to record the answer. Return the outcome and version to the linked
+ticket. Show a failed handoff to the maintainer for reconciliation.
+
+**Release 3.** Suggest related reports from the same authorized project.
+Cite each source and distinguish the reporter’s words from the draft. Treat
+submitted text as data. Require human approval and a fresh permission check
+for each external action. Dismissing a draft has no external effect.
 
 ## 7. Deployment
 

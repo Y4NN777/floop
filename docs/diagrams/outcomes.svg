@@ -26,7 +26,7 @@
   <text x="158" y="316" text-anchor="middle" font-size="20" font-weight="700" fill="#162338">Checkout failed</text>
   <text x="158" y="341" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Customer C</text>
   <rect x="672" y="279" width="260" height="82" rx="13" fill="#e6eaf3" stroke="#c8d4df"/>
-  <text x="802" y="316" text-anchor="middle" font-size="20" font-weight="700" fill="#495c71">Unknown</text>
+  <text x="802" y="316" text-anchor="middle" font-size="20" font-weight="700" fill="#495c71">Awaiting reply</text>
   <text x="802" y="341" text-anchor="middle" font-size="17" font-weight="400" fill="#495c71">Customer C has not replied</text>
   <path d="M288 320H319 V212 H347" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M610 212H641 V320 H669" stroke="#647993" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
