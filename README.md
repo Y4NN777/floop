@@ -31,6 +31,8 @@ uses TypeScript, React and Appwrite.
 
 ## Explore the project
 
+[Performance budgets and algorithm choices](docs/PERFORMANCE.md)
+
 [Product brief](docs/PROBLEM.md) · [Research](docs/RESEARCH.md) · [Specification](docs/SPEC.md) · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md)
 
 [Work plan](TODO.md) · [Progress](PROGRESS.md) · [Documentation map](docs/README.md) · [Engineering instructions](AGENTS.md)

@@ -42,6 +42,9 @@
 
 ## Quality targets
 
+Use the [resource budgets](PERFORMANCE.md) for transfer, memory, storage,
+algorithmic complexity and benchmark conditions.
+
 **Proposed pilot targets, not measured results:** initial loader at most
 15 KB gzip, excluding the lazy form; warm click-to-focus p95 under 200 ms;
 online text submission to visible inbox p95 under 2 seconds. Record cold
@@ -49,5 +52,5 @@ loads separately. Compare 100 submissions per build on the same region,
 device profile, dataset and network; report failures alongside latency.
 Test 320 px through desktop, keyboard-only use, screen readers, FR/EN,
 mobile keyboards and unavailable browser APIs. Record browser versions,
-observations and unresolved gaps. No performance or migration evidence has
-been collected yet.
+observations and unresolved gaps. The replay cost model does not establish
+browser timings or migration readiness.

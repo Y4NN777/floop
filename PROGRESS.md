@@ -11,6 +11,9 @@ inspection from behavior demonstrated on the proposed stack.
 | F4 | Hosted retrieval and conversation components exist. | Private reply without note leakage on the new API. | 3 |
 | F5 | Release and recovery procedures exist for Appwrite. | Inventory, parity rehearsal, rollback and cutover authorization. | 1, 4–5 |
 
+The [replay experiment](docs/PERFORMANCE.md#replay-cost-experiment) models
+quadratic record reads. Real browser timing and peak memory remain unmeasured.
+
 No target behavior is marked verified. See [investigation](docs/RESEARCH.md)
 for source locations and [verification](docs/verification/README.md) for how
 to record the next observation.

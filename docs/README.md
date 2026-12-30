@@ -10,6 +10,7 @@ These documents describe the proposed next release, not a second deployed system
 | What must hold in success and failure? | [Specification](SPEC.md) |
 | Design: how do people and systems interact? | [System design](DESIGN.md) |
 | Where does the software enforce those rules? | [Architecture](ARCHITECTURE.md) |
+| What does each operation cost? | [Performance and resource budgets](PERFORMANCE.md) |
 | What supports or challenges that choice? | [Investigation](RESEARCH.md) |
 | Build: what is the next reversible change? | [Work plan](../TODO.md) |
 | Verify: what has actually been demonstrated? | [Progress](../PROGRESS.md) and [verification records](verification/README.md) |
