@@ -4,12 +4,12 @@ A host app pays for the launcher even when nobody opens it. A reporter on a
 slow phone pays for image decoding and retries. A team with years of reports
 pays for inbox queries. Measure these paths separately.
 
-## Pilot acceptance targets
+## Release 1 acceptance targets
 
-These are proposed thresholds. The [specification](SPEC.md) owns existing
+Apply these budgets to release 1. The [specification](SPEC.md) owns existing
 interaction targets. Record failures and timeouts alongside percentiles.
 
-| Path | Proposed budget | Verification |
+| Path | Release budget | Verification |
 | --- | --- | --- |
 | Host before interaction | At most 15 KB gzip including initial JS, CSS and imports. No image processor, Wasm runtime or polling. | Compare network and main-thread traces on the same page with and without the loader. Count cached and uncached visits separately. |
 | First opening | At most 60 KB gzip additional UI code. Cold click to editable field p95 ≤ 1.5 s, warm p95 < 200 ms. | Include fetch, parse and initialization. Run 100 opens per condition. Label a failed offline first load explicitly. |
@@ -26,13 +26,11 @@ reconnect. Compare against the same fixture without the widget. Report p50,
 p95, failures, sample sizes and peak memory deltas. Keep real field metrics
 separate from synthetic results.
 
-## Current baseline and blind spots
+## Existing build checks and service targets
 
 The current web build checks the entry file against 420,000 raw bytes and
-requires at least seven dynamic entries. It does not measure total downloaded
-bytes, CPU time or the proposed widget. Existing service objectives include
-p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. These are definitions, not
-observed results. See [bundle check](../scripts/check-web-bundle-budget.mjs)
+requires at least seven dynamic entries. Service objectives include
+p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. See [bundle check](../scripts/check-web-bundle-budget.mjs)
 and [service objectives](../packages/domain/src/slo.ts).
 
 ### Replay cost experiment
@@ -68,17 +66,16 @@ its record. Repeat until empty. Exclude enqueue and single-record lookups.
 | 1,000 | 1,000 | 1,001,000 |
 
 Two scans of each shrinking queue give n(n+1) records, quadratic work even
-before sorting. This models repeated calls, not a measurement of IndexedDB,
-browser latency or how often real users have large queues. Confirm queue
-sizes and profile a real device before changing the storage schema.
+before sorting. Use the same queue sizes for the indexed implementation
+and compare browser traces separately from this record-count model.
 
-## Algorithm choices to test
+## Algorithm decisions
 
 Let n be records in scope, b the batch limit, k the page size and p decoded
 pixels. Assume bounded record sizes and indexed seeks. These are design
 estimates. Validate the actual query plan and storage implementation.
 
-| Operation | Time and space model | Proposed implementation |
+| Operation | Time and space model | Implementation |
 | --- | --- | --- |
 | Enqueue | Today reads n records and sorts them. Target a logarithmic index lookup and constant extra records. | Allocate sequence and insert atomically per scope. Test two tabs writing concurrently. |
 | Replay selection | Today at least linear reads and linear record memory per attempt. Target O(log n + b) selection, O(b) transient records. | Index ready work by scope and sequence. Index stale claims, retry deadlines and conflicts separately. Maintain dependency readiness on completion, accounting for each dependency edge. Preserve original ordering among eligible items and scope-wide conflict handling. |
@@ -90,7 +87,11 @@ under an explicit retention rule. Five 10 MiB blobs can consume 50 MiB in
 one scope before metadata. Browser quotas span the origin, so check available
 space and handle failed writes without evicting unsent reports.
 
-## When WebAssembly is worth testing
+## Runtime decision
+
+Ship TypeScript compiled to JavaScript. Use native browser resizing in a
+worker where supported and a bounded single-image fallback. Keep WebAssembly
+out of the release 1 processing path.
 
 The [TypeScript compiler](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
 emits JavaScript. [AssemblyScript](https://www.assemblyscript.org/concepts.html)
@@ -99,13 +100,7 @@ to [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Con
 Keep DOM, IndexedDB, networking and SQL orchestration in TypeScript. Compiling
 a repeated scan does not change the number of records fetched.
 
-If profiling finds image processing dominates, compare the browser's native
-resize path, a JavaScript worker and a lazy Wasm implementation in a worker.
-Use identical images, dimensions and quality. Count download, initialization,
-data copies, compute, encoding, peak memory and interaction delay. Workers
-move work off the main thread but may increase total time or memory.
-
-Proposed adoption rule: require a repeatable 20% reduction in end-to-end p95
-for the measured task on the reference phone, equivalent output, no increase
-in peak memory and no regression to ordinary text entry. Keep a native fallback.
-No Wasm speedup has been measured.
+A future runtime change requires a repeatable 20% reduction in end-to-end
+p95 for the same image task on the reference phone with equivalent output,
+equal or lower peak memory and stable text entry latency. Include download,
+initialization, data copies, encoding and interaction delay in the comparison.

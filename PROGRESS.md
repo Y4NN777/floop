@@ -1,19 +1,21 @@
-# Floop · evidence status
+# Floop · engineering baseline
 
-The [work plan](TODO.md) describes the target. This table distinguishes source
-inspection from behavior demonstrated on the proposed stack.
+[Delivery order](TODO.md) · [Requirements](docs/SPEC.md) · [Verification records](docs/verification/README.md)
 
-| Requirement | Existing evidence from source inspection | Missing proof | Increment |
-| --- | --- | --- | --- |
-| F1 | Hosted project entry exists. | Independent HTML and React installs, scoped styles, fallback. | 2 |
-| F2 | Browser draft storage and intake replay exist. | Image reload and lost receipt on the new path. | 2–3 |
-| F3 | Workbench, session and refresh code exist. | New session boundaries and scoped reconnect. | 2–4 |
-| F4 | Hosted retrieval and conversation components exist. | Private reply without note leakage on the new API. | 3 |
-| F5 | Release and recovery procedures exist for Appwrite. | Inventory, parity rehearsal, rollback and cutover authorization. | 1, 4–5 |
+## Reuse map
 
-The [replay experiment](docs/PERFORMANCE.md#replay-cost-experiment) models
-quadratic record reads. Real browser timing and peak memory remain unmeasured.
+| Scope | Existing implementation | Decision for the next release |
+| --- | --- | --- |
+| F1–F2 | Hosted intake, typed sources, IndexedDB drafts and replay | Preserve v1 decoding. Add v2 single-message intake and indexed selection. |
+| F3–F4 | Team workbench, project policies, private retrieval and conversations | Retain visibility rules, replace the session and invalidation adapters. |
+| F5 | Release, provider and recovery procedures | Use the existing scenarios as the migration parity suite. |
+| F6 | Report history and private replies | Record release invitations and responses separately from ticket state. |
+| F7–F8 | Project boundaries and provider adapters | Reuse permission checks for Frappe and reviewed suggestions. |
 
-No target behavior is marked verified. See [investigation](docs/RESEARCH.md)
-for source locations and [verification](docs/verification/README.md) for how
-to record the next observation.
+## Recorded observations
+
+The [source investigation](docs/RESEARCH.md) identifies the contracts to adapt.
+The [replay experiment](docs/PERFORMANCE.md#replay-cost-experiment) counted
+110, 10,100 and 1,001,000 modeled record reads for 10, 100 and 1,000 reports.
+The first queue change is an indexed selection of up to 32 eligible records.
+Measure it against the same fixture and record browser timings separately.

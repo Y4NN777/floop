@@ -1,4 +1,4 @@
-# Floop · pilot specification
+# Floop · release specification
 
 [Problem](PROBLEM.md) · [Design](DESIGN.md) · [Evidence](../PROGRESS.md)
 
@@ -12,6 +12,19 @@
 | F4 | Reporter | Return without a Floop account to see the reply and status, never internal notes. |
 | F5 | Operator | Retire Appwrite without losing existing reports, access restrictions or pending work. |
 
+For F3, cache the last authorized page of up to 50 report summaries per
+account and project. Label offline data with its last sync time. Require
+a connection for edits. Clear cached summaries on logout, account switch
+or access denial. Test offline reopening and permission loss on reconnect.
+
+## Release verification and integrations
+
+| ID | Release | Acceptance test |
+| --- | --- | --- |
+| F6 | 1 | Invite four reporters for one deployed version. Record Fixed, Still happening and Not tried, leaving one silent. Expect one of each state and one report returned to review. A duplicate release event sends zero additional requests. |
+| F7 | 2 | Link a Frappe ticket and lose the delivery acknowledgment. Reconcile the original invitation before retrying. Verify one outbound channel and one ticket update for the answer. |
+| F8 | 3 | Suggest related reports from a two-project fixture. Cite only authorized evidence. Reject the draft and verify zero writes to either project or provider. |
+
 ## Rules that apply across flows
 
 | Rule | Invariant | How to falsify it |
@@ -21,6 +34,23 @@
 | INV-03 · F2, F4 | Collect only disclosed context. Attachments remain private and unavailable until cleared. | Decline capture, attempt to open a quarantined image and inspect the receipt for private fields. |
 | INV-04 · F3, F4 | Internal notes never enter public replies, notifications or provider messages. | Post a distinctive private note, then inspect each reporter-facing projection. |
 | INV-05 · F5 | Migration preserves deletion decisions and pending work. | Restore an older backup and replay deletions before exposure; no deleted item may return. |
+
+## Intake and follow-up rules
+
+- F2 accepts one trimmed message of 1 to 2,000 Unicode code points for Bug,
+  Feature request or Review. Reject blank text and 2,001 code points. The v2
+  form accepts a suggestion without a reason. Preserve the v1 validator.
+- F2 accepts one optional image up to 10 MiB. Persist local drafts and unsent
+  items for up to seven days from the last user edit. Show the expiry before
+  saving. On expiry purge local content and stop replay. Clear the previous
+  identity’s local data on explicit logout or account switch.
+- F6 requires confirmed rollout and permission to request a retry. An
+  undelivered request stays outside the response denominator. Each delivered
+  report counts once per release using its latest answer.
+- F7 keeps ticket ownership and customer messaging in Frappe for linked
+  tickets. A disconnected connector pauses delivery until reconciled.
+- F8 limits assistant output to reviewable drafts. Internal notes and
+  cross-project evidence are excluded.
 
 ## Acceptance examples
 
@@ -45,12 +75,11 @@
 Use the [resource budgets](PERFORMANCE.md) for transfer, memory, storage,
 algorithmic complexity and benchmark conditions.
 
-**Proposed pilot targets, not measured results:** initial loader at most
+**Release 1 acceptance thresholds** · initial loader at most
 15 KB gzip, excluding the lazy form; warm click-to-focus p95 under 200 ms;
 online text submission to visible inbox p95 under 2 seconds. Record cold
 loads separately. Compare 100 submissions per build on the same region,
 device profile, dataset and network; report failures alongside latency.
 Test 320 px through desktop, keyboard-only use, screen readers, FR/EN,
 mobile keyboards and unavailable browser APIs. Record browser versions,
-observations and unresolved gaps. The replay cost model does not establish
-browser timings or migration readiness.
+observations and failure counts in the verification record.

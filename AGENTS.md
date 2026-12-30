@@ -12,9 +12,10 @@ for acceptance, [system design](docs/DESIGN.md) for behavior and
 [Research](docs/RESEARCH.md) is not a requirement. Record observed results
 in [verification](docs/verification/README.md).
 
-The target architecture differs from the deployed Appwrite contract below.
-Resolve conflicts before implementation; do not apply a proposed migration
-to running services.
+Apply the Appwrite-specific boundaries below to the existing runtime.
+For the isolated replacement use the [release architecture](docs/ARCHITECTURE.md)
+and [resource budgets](docs/PERFORMANCE.md). Keep the same domain, privacy,
+authorization and release checks across the migration.
 
 ## 1. Repository and personal GitHub identity
 
