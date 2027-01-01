@@ -7,7 +7,11 @@
       "project": ["scripts/**/*.mjs", "tests/**/*.mjs", "*.js"]
     },
     "apps/web": {
-      "entry": ["e2e/**/*.ts", "playwright.deployed.config.ts"],
+      "entry": [
+        "e2e/**/*.ts",
+        "playwright.deployed.config.ts",
+        "src/prototype/main.tsx"
+      ],
       "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "*.ts"]
     },
     "functions/api": {
@@ -26,6 +30,9 @@
       "project": ["src/**/*.ts"]
     },
     "packages/domain": {
+      "project": ["src/**/*.ts"]
+    },
+    "packages/widget": {
       "project": ["src/**/*.ts"]
     },
     "services/antivirus": {
