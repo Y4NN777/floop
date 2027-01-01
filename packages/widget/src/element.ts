@@ -8,6 +8,12 @@ button { font: inherit; cursor: pointer; }
   padding: 10px 16px; border-radius: 999px; border: none;
   background: #294999; color: #fff; font-family: system-ui, sans-serif;
 }
+.floop-launcher.inline { position: static; }
+.floop-dialog, textarea { box-sizing: border-box; }
+.floop-dialog { max-height: 95dvh; overflow: auto; }
+form { display:grid; gap:12px }
+textarea { width:100%; display:block; font:inherit }
+button[aria-checked=true],button[type=submit] { background:#294999; color:white }
 .floop-overlay {
   position: fixed; inset: 0; z-index: 2147483001;
   background: rgb(0 0 0 / 45%); display: flex;
@@ -63,6 +69,13 @@ export class FloopWidgetElement extends HTMLElement {
     dialog.className = "floop-dialog";
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute(
+      "aria-label",
+      this.config.locale === "fr" ? "Commentaire" : "Feedback",
+    );
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") this.close();
+    });
     overlay.append(dialog);
     this.root.append(overlay);
     this.overlay = overlay;
@@ -92,6 +105,7 @@ export class FloopWidgetElement extends HTMLElement {
   close(): void {
     this.overlay?.remove();
     this.overlay = undefined;
+    this.root.querySelector<HTMLButtonElement>(".floop-launcher")?.focus();
   }
 
   private renderLauncher(): void {
@@ -102,6 +116,7 @@ export class FloopWidgetElement extends HTMLElement {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "floop-launcher";
+    button.classList.toggle("inline", this.config?.trigger === "inline");
     button.textContent = this.config?.locale === "fr" ? "Commentaire" : "Feedback";
     button.addEventListener("click", () => {
       this.open();

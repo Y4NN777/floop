@@ -111,7 +111,17 @@ describe("extra prototype interactions", () => {
     expect(screen.getByRole("textbox")).toHaveValue("");
   });
 
-  it("goes back online and resets a queued draft", async () => {
+  it("delivers a queued draft on reconnect", async () => {
+    const user = userEvent.setup();
+    render(<PrototypeApp />);
+    await user.click(screen.getByRole("button", { name: "Simuler hors ligne" }));
+    await user.type(screen.getByRole("textbox"), "un bug");
+    await user.click(screen.getByRole("button", { name: "Envoyer" }));
+    await user.click(screen.getByRole("button", { name: "De nouveau en ligne" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Bien reçu");
+  });
+
+  it("resets a queued draft", async () => {
     const user = userEvent.setup();
     render(<PrototypeApp />);
     await user.click(screen.getByRole("button", { name: "Simuler hors ligne" }));
@@ -130,6 +140,15 @@ describe("extra prototype interactions", () => {
     });
     await user.type(composer, "Merci, on regarde.");
     expect(composer).toHaveValue("Merci, on regarde.");
+    await user.click(screen.getByRole("tab", { name: "Note interne" }));
+    expect(composer).toHaveValue("");
+    await user.type(composer, "Interne seulement");
+    await user.click(screen.getByRole("button", { name: "Ajouter la note" }));
+    await user.click(screen.getByRole("tab", { name: "Répondre à l’utilisateur" }));
+    expect(composer).toHaveValue("Merci, on regarde.");
+    await user.click(screen.getByRole("button", { name: /FL-4822/ }));
+    expect(composer).toHaveValue("");
+    expect(screen.queryByText("Interne seulement")).not.toBeInTheDocument();
   });
 
   it("records fixed and not-tried answers", async () => {

@@ -85,7 +85,7 @@ export function renderIntakeForm(options: {
   label.textContent = text.message;
   const textarea = document.createElement("textarea");
   textarea.name = "message";
-  textarea.maxLength = maximumMessageLength;
+
   textarea.required = true;
   textarea.rows = 5;
   label.append(textarea);
@@ -94,6 +94,7 @@ export function renderIntakeForm(options: {
   const counter = document.createElement("output");
   counter.textContent = text.counter(0, maximumMessageLength);
   textarea.addEventListener("input", () => {
+    textarea.setCustomValidity("");
     counter.textContent = text.counter(
       Array.from(textarea.value.trim()).length,
       maximumMessageLength,

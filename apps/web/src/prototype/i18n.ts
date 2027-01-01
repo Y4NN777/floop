@@ -33,7 +33,7 @@ export interface PrototypeMessages {
   };
   release: {
     title: string;
-    version: string;
+
     confirmed: string;
     persistent: string;
     notTried: string;
@@ -73,7 +73,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       attach: "Add an image",
       send: "Send feedback",
       saved: "Saved on this device",
-      queued: "Queued — will send when back online",
+      queued: "Queued · will send when back online",
       received: "Received",
       followUp:
         "Keep your reference FL-4821 and your proof to follow this report privately.",
@@ -82,7 +82,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       reset: "Start over",
     },
     inbox: {
-      title: "Project inbox — Checkout",
+      title: "Project inbox · Checkout",
       replyTab: "Reply to user",
       noteTab: "Internal note",
       replyPlaceholder: "Write to the reporter…",
@@ -102,7 +102,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
     },
     release: {
       title: "Release verification",
-      version: "1.4.2",
+
       confirmed: "Fixed",
       persistent: "Still happening",
       notTried: "Not tried",
@@ -121,7 +121,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       fixed: "Fixed",
       stillHappening: "Still happening",
       notTried: "I haven’t tried",
-      thanks: "Thank you — the team sees your answer with the version attached.",
+      thanks: "Thank you · the team sees your answer with the version attached.",
       thread: "Conversation",
     },
   },
@@ -141,7 +141,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       attach: "Ajouter une image",
       send: "Envoyer",
       saved: "Enregistré sur cet appareil",
-      queued: "En file — envoi au retour du réseau",
+      queued: "En file · envoi au retour du réseau",
       received: "Bien reçu",
       followUp:
         "Gardez votre référence FL-4821 et votre preuve pour suivre ce retour en privé.",
@@ -150,7 +150,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       reset: "Recommencer",
     },
     inbox: {
-      title: "Boîte du projet — Paiement",
+      title: "Boîte du projet · Paiement",
       replyTab: "Répondre à l’utilisateur",
       noteTab: "Note interne",
       replyPlaceholder: "Écrire au rapporteur…",
@@ -170,7 +170,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
     },
     release: {
       title: "Vérification de version",
-      version: "1.4.2",
+
       confirmed: "Corrigé",
       persistent: "Toujours présent",
       notTried: "Pas essayé",
@@ -189,7 +189,7 @@ export const prototypeMessages: Record<PrototypeLocale, PrototypeMessages> = {
       fixed: "Corrigé",
       stillHappening: "Toujours présent",
       notTried: "Je n’ai pas essayé",
-      thanks: "Merci — l’équipe voit votre réponse avec la version associée.",
+      thanks: "Merci · l’équipe voit votre réponse avec la version associée.",
       thread: "Conversation",
     },
   },

@@ -8,7 +8,7 @@ const outcomeKeys = ["confirmed", "persistent", "not_tried", "awaiting"] as cons
 export function ReleaseVerification({ messages }: { messages: PrototypeMessages }) {
   const text = messages.release;
   const [requested, setRequested] = useState<ReadonlySet<string>>(
-    () => new Set(mockReports.slice(0, 2).map((report) => report.id)),
+    () => new Set(mockReports.slice(0, 3).map((report) => report.id)),
   );
   const labels: Record<(typeof outcomeKeys)[number], string> = {
     confirmed: text.confirmed,
@@ -17,13 +17,15 @@ export function ReleaseVerification({ messages }: { messages: PrototypeMessages 
     awaiting: text.awaiting,
   };
   const counts = outcomeKeys.map(
-    (key) => mockReports.filter((report) => report.outcome === key).length,
+    (key) =>
+      mockReports.filter((report) => requested.has(report.id) && report.outcome === key)
+        .length,
   );
 
   return (
     <div className="proto-release">
       <h2>
-        {text.title} · {text.version} {mockRelease.version}
+        {text.title} · {mockRelease.version}
       </h2>
       <div className="proto-outcome-cards">
         {outcomeKeys.map((key, index) => (
@@ -51,7 +53,7 @@ export function ReleaseVerification({ messages }: { messages: PrototypeMessages 
               </td>
               <td>
                 <span className="proto-badge" data-outcome={report.outcome}>
-                  {labels[report.outcome]}
+                  {requested.has(report.id) ? labels[report.outcome] : "…"}
                 </span>
               </td>
               <td>

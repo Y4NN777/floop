@@ -16,7 +16,7 @@ export function PrototypeApp() {
   const messages = prototypeMessages[locale];
 
   return (
-    <div className="proto-shell">
+    <div className="proto-shell" lang={locale}>
       <header className="proto-header">
         <h1>{messages.shell.title}</h1>
         <span className="proto-badge">{messages.shell.badge}</span>

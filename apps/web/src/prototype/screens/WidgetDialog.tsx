@@ -39,7 +39,7 @@ export function WidgetDialog({ messages }: { messages: PrototypeMessages }) {
               <textarea
                 value={message}
                 rows={5}
-                maxLength={2000}
+                aria-invalid={length > 2000}
                 placeholder={text.placeholder}
                 onChange={(event) => {
                   setMessage(event.target.value);
@@ -54,7 +54,7 @@ export function WidgetDialog({ messages }: { messages: PrototypeMessages }) {
               <button
                 type="button"
                 className="proto-primary"
-                disabled={length < 1}
+                disabled={length < 1 || length > 2000}
                 onClick={() => {
                   setState(offline ? "queued" : "received");
                 }}
@@ -101,6 +101,7 @@ export function WidgetDialog({ messages }: { messages: PrototypeMessages }) {
         className="proto-secondary proto-offline-toggle"
         aria-pressed={offline}
         onClick={() => {
+          if (offline && state === "queued") setState("received");
           setOffline((value) => !value);
         }}
       >

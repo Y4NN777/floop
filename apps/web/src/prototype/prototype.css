@@ -312,3 +312,25 @@
   margin-top: 12px;
   padding-top: 12px;
 }
+
+.proto-shell,
+.proto-shell * {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .proto-release table {
+    table-layout: fixed;
+  }
+  .proto-release th,
+  .proto-release td {
+    padding: 6px 2px;
+  }
+  .proto-release button {
+    max-width: 100%;
+    padding: 6px;
+  }
+  .proto-outcome-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

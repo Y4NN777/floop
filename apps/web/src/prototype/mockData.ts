@@ -34,16 +34,16 @@ export const mockReports: MockReport[] = [
     excerpt: "Impossible to pay since yesterday evening.",
     reporter: "Customer C",
     status: "under_review",
-    outcome: "awaiting",
+    outcome: "not_tried",
   },
   {
     id: "r4",
     reference: "FL-4824",
-    category: "feature",
-    excerpt: "It would help to save my card for next time.",
+    category: "bug",
+    excerpt: "Checkout freezes after I confirm my card.",
     reporter: "Customer D",
     status: "received",
-    outcome: "not_tried",
+    outcome: "awaiting",
   },
 ];
 

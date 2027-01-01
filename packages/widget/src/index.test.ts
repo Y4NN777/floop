@@ -45,9 +45,16 @@ describe("widget scaffold", () => {
     const form = host?.shadowRoot?.querySelector("form");
     expect(form).not.toBeNull();
     const textarea = host?.shadowRoot?.querySelector("textarea");
-    expect(textarea?.maxLength).toBe(2000);
+    if (!textarea || !form) throw new Error("Form missing");
     const radios = host?.shadowRoot?.querySelectorAll('[role="radio"]');
     expect(radios).toHaveLength(3);
+    textarea.value = "𐐀".repeat(2001);
+    form.requestSubmit();
+    expect(textarea.validity.valid).toBe(false);
+    textarea.value = "𐐀".repeat(2000);
+    textarea.dispatchEvent(new Event("input"));
+    form.requestSubmit();
+    expect(textarea.validity.valid).toBe(true);
   });
 
   it("hides the launcher when the trigger is none and shows it otherwise", () => {

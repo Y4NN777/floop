@@ -9,6 +9,21 @@ export function MaintainerInbox({ messages }: { messages: PrototypeMessages }) {
   const [composer, setComposer] = useState<"reply" | "note">("reply");
   const selected = mockReports.find((report) => report.id === selectedId);
 
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [threads, setThreads] = useState<
+    Record<string, { author: string; body: string }[]>
+  >({});
+  const draftKey = selectedId + ":" + composer;
+  const draft = drafts[draftKey] ?? "";
+  const thread =
+    selectedId === "r1"
+      ? mockThread
+      : [{ author: "reporter", body: selected?.excerpt ?? "" }];
+  function post() {
+    const entry = { author: composer === "note" ? "note" : "team", body: draft.trim() };
+    setThreads({ ...threads, [selectedId]: [...(threads[selectedId] ?? []), entry] });
+    setDrafts({ ...drafts, [draftKey]: "" });
+  }
   return (
     <div className="proto-inbox">
       <h2>{text.title}</h2>
@@ -42,7 +57,7 @@ export function MaintainerInbox({ messages }: { messages: PrototypeMessages }) {
               </span>
             </header>
             <ol className="proto-thread">
-              {mockThread.map((entry, index) => (
+              {[...thread, ...(threads[selectedId] ?? [])].map((entry, index) => (
                 <li key={index} data-author={entry.author}>
                   {entry.author === "note" && (
                     <span className="proto-note-tag">{text.internal}</span>
@@ -78,13 +93,22 @@ export function MaintainerInbox({ messages }: { messages: PrototypeMessages }) {
               </div>
               <textarea
                 rows={3}
+                value={draft}
+                onChange={(event) => {
+                  setDrafts({ ...drafts, [draftKey]: event.target.value });
+                }}
                 aria-label={composer === "reply" ? text.replyTab : text.noteTab}
                 placeholder={
                   composer === "reply" ? text.replyPlaceholder : text.notePlaceholder
                 }
               />
               {composer === "note" && <p className="proto-hint">{text.noteVisible}</p>}
-              <button type="button" className="proto-primary">
+              <button
+                type="button"
+                className="proto-primary"
+                disabled={!draft.trim()}
+                onClick={post}
+              >
                 {composer === "reply" ? text.sendReply : text.addNote}
               </button>
             </div>
