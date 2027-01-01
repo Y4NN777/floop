@@ -8,7 +8,7 @@
     "node": ">=22 <25"
   },
   "scripts": {
-    "build": "pnpm --filter @y7-feedback/config build && pnpm --filter @y7-feedback/domain build && pnpm --filter @y7-feedback/api build && pnpm --filter @y7-feedback/antivirus build && pnpm --filter @y7-feedback/web build",
+    "build": "pnpm --filter @y7-feedback/config build && pnpm --filter @y7-feedback/domain build && pnpm --filter @y7-feedback/api build && pnpm --filter @y7-feedback/antivirus build && pnpm --filter @y7-feedback/widget build && pnpm --filter @y7-feedback/web build",
     "dev": "pnpm --filter @y7-feedback/web dev",
     "dead-code:check": "knip",
     "deploy:appwrite:function:preview": "pnpm --filter @y7-feedback/config build && pnpm --filter @y7-feedback/domain build && pnpm --filter @y7-feedback/api build && node --env-file=.env.appwrite-preview functions/api/dist/tooling/deploy-appwrite-function.js --apply",
