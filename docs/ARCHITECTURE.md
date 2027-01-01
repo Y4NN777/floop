@@ -18,6 +18,21 @@ baseline. [Design](DESIGN.md) owns semantics; [work plan](../TODO.md) owns order
 | Updates | Existing query invalidation behavior | Replace Appwrite Realtime in `NotificationInvalidation.ts` with server-sent events and cursor-based refresh. |
 | Operations | Recovery scenarios, evidence requirements and useful tests | Replace Functions deployment, provisioning, scheduled jobs, backup/restore and provider-specific CI checks. |
 
+The replacement adapters port these demonstrated capabilities module by
+module, using the [preserved behavior matrix](SPEC.md#behavior-preserved-through-migration-f5)
+as the parity suite:
+
+| Existing module group | Port decision |
+| --- | --- |
+| Intake envelope, abuse counters, `proof-crypto.ts` | Reuse the policies; reimplement storage in PostgreSQL with the same transaction guarantees. |
+| Conversation lifecycle and projection stores | Port lifecycle states, history and note/reply separation unchanged. |
+| Outbox worker, SMTP senders, notification recipient resolution | Move delivery behind the outbox table; keep durable attempts and idempotent events. |
+| Source connections and provider synchronization (issue, state, messages, verification tokens, reconciliation) | Keep provider adapters and consent checks; repoint persistence at PostgreSQL control-plane tables. |
+| Privacy cleanup and purge repositories | Port anonymization, soft deletion, 30-day purge and provider cleanup jobs. |
+| Exceptional-access grants and audit (control-plane tables) | Port approval, one-hour expiry, scope enforcement and audit trail. |
+| Recovery artifact, backup/restore tooling, Azure object repository | Reimplement inventory, encryption, deletion replay and restore drill against PostgreSQL and R2. |
+| Intelligence capability and provenance | Reuse workspace-scoped queries; reimplement projections in PostgreSQL. |
+
 ## Deployment decision
 
 Run a Hono API and an outbox worker on Node in the PostgreSQL region.

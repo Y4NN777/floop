@@ -29,8 +29,13 @@ separate from synthetic results.
 ## Existing build checks and service targets
 
 The current web build checks the entry file against 420,000 raw bytes and
-requires at least seven dynamic entries. Service objectives include
-p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. See [bundle check](../scripts/check-web-bundle-budget.mjs)
+requires at least seven dynamic entries. Validated operating parameters for
+the existing product include 99.9% monthly availability, p75 LCP ≤ 2.5 s,
+INP ≤ 200 ms, CLS ≤ 0.1, critical API p95 ≤ 500 ms, feedback creation
+p95 ≤ 1 s excluding upload, dashboard p95 ≤ 1 s, upload processing
+p95 ≤ 2 s after receipt, in-product notification p95 ≤ 5 s and email
+handoff p95 ≤ 30 s. These targets carry into release 1 unless a stricter
+budget above replaces them. See [bundle check](../scripts/check-web-bundle-budget.mjs)
 and [service objectives](../packages/domain/src/slo.ts).
 
 ### Replay cost experiment
