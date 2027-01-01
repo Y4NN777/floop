@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
@@ -9,6 +11,12 @@ const release = parseWebReleaseIdentity(process.env.VITE_RELEASE);
 export default defineConfig({
   build: {
     manifest: true,
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        prototype: resolve(import.meta.dirname, "prototype.html"),
+      },
+    },
   },
   plugins: [
     {

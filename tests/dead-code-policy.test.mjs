@@ -18,6 +18,7 @@ test("TASK-DX-008 runs Knip through an explicit monorepo command surface", async
     "functions/api",
     "packages/config",
     "packages/domain",
+    "packages/widget",
     "services/antivirus",
   ]);
 
