@@ -47,9 +47,7 @@ jobs:
         run: pnpm dead-code:check
       - name: Typecheck
         run: pnpm typecheck
-      - name: Test
-        run: pnpm test
-      - name: Measure coverage
+      - name: Run tests with coverage
         run: pnpm test:coverage
       - name: Build
         run: pnpm build
