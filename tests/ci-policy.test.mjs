@@ -9,6 +9,7 @@ test("BDD-CI-001 runs the complete pull-request gate with pinned least-privilege
   );
 
   assert.match(workflow, /pull_request:/u);
+  assert.doesNotMatch(workflow, /^ +run: pnpm test *$/mu);
   assert.doesNotMatch(workflow, /- "task\/\*\*"/u);
   assert.match(workflow, /permissions:\s+contents: read/u);
   assert.match(workflow, /node-version: 24/u);
@@ -27,7 +28,6 @@ test("BDD-CI-001 runs the complete pull-request gate with pinned least-privilege
     "pnpm format:check",
     "pnpm lint",
     "pnpm typecheck",
-    "pnpm test",
     "pnpm test:coverage",
     "pnpm build",
     "pnpm verify:antivirus:local",
